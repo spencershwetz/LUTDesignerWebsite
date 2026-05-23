@@ -4,6 +4,53 @@ const appStoreUrl = 'https://apps.apple.com/app/id6769540217'
 const supportAddress = 'buffers-deposit-8v@icloud.com'
 const supportEmail = `mailto:${supportAddress}?subject=LUT%20Designer%20Support`
 
+const heroScreens = [
+  {
+    src: '/screenshots/editor-color-wheels.png',
+    alt: 'LUT Designer editor with color wheels and a cinematic video preview',
+  },
+  {
+    src: '/screenshots/lut-library.png',
+    alt: 'LUT Designer library showing imported and stock LUTs',
+  },
+  {
+    src: '/screenshots/projects.png',
+    alt: 'LUT Designer projects screen with recent media projects',
+  },
+]
+
+const workflowSteps = [
+  {
+    label: 'Import',
+    title: 'Start from real footage.',
+    body: 'Bring in photos or videos, keep projects local, and judge every adjustment against the media you actually shot.',
+    image: '/screenshots/projects.png',
+    alt: 'Projects screen in LUT Designer',
+  },
+  {
+    label: 'Design',
+    title: 'Shape the look by hand.',
+    body: 'Tune exposure, color wheels, grain, curves, and LUT strength in a focused editor made for quick iteration.',
+    image: '/screenshots/editor-basics.png',
+    alt: 'Basic adjustment controls in LUT Designer',
+  },
+  {
+    label: 'Export',
+    title: 'Take the grade anywhere.',
+    body: 'Export graded media, CDL values, and .cube LUT files for the rest of your camera and post-production workflow.',
+    image: '/screenshots/cube-file.png',
+    alt: 'Cube export screen in LUT Designer',
+  },
+]
+
+const featureScreens = [
+  { src: '/screenshots/editor-lut.png', label: 'LUT strength' },
+  { src: '/screenshots/edit-grain.png', label: 'Film grain' },
+  { src: '/screenshots/lut-card.png', label: 'LUT details' },
+  { src: '/screenshots/cube-details.png', label: 'Cube metadata' },
+  { src: '/screenshots/lut-library-2.png', label: 'Library view' },
+]
+
 const privacySections = [
   {
     title: 'App Analytics',
@@ -31,38 +78,18 @@ const privacySections = [
   },
 ]
 
-function PhoneVisual() {
-  return (
-    <div className="phoneShell" aria-label="LUT Designer color grading preview">
-      <div className="phoneBar">
-        <span />
-      </div>
-      <div className="previewStack">
-        <div className="previewImage">
-          <div className="sun" />
-          <div className="ridge ridgeOne" />
-          <div className="ridge ridgeTwo" />
-          <div className="gradeSplit" />
-        </div>
-        <div className="toolStrip">
-          {['Exp', 'Temp', 'Tint', 'Sat'].map((label, index) => (
-            <div className="tool" key={label}>
-              <span>{label}</span>
-              <i style={{ width: `${42 + index * 12}%` }} />
-            </div>
-          ))}
-        </div>
-        <div className="lutGrid">
-          {['Apple Log', 'Cine 709', 'LogC4', 'S-Log3'].map((label, index) => (
-            <div className="lutSwatch" key={label}>
-              <b style={{ backgroundPositionX: `${index * 30}%` }} />
-              <span>{label}</span>
-            </div>
-          ))}
-        </div>
-      </div>
-    </div>
-  )
+function Screenshot({
+  src,
+  alt,
+  className = '',
+  loading = 'lazy',
+}: {
+  src: string
+  alt: string
+  className?: string
+  loading?: 'eager' | 'lazy'
+}) {
+  return <img className={`screenImage ${className}`} src={src} alt={alt} loading={loading} />
 }
 
 function HomePage() {
@@ -75,6 +102,7 @@ function HomePage() {
         </a>
         <nav>
           <a href="#workflow">Workflow</a>
+          <a href="#library">Library</a>
           <a href="/support">Support</a>
           <a href="/privacy">Privacy</a>
         </nav>
@@ -82,83 +110,86 @@ function HomePage() {
 
       <main>
         <section className="heroSection">
-          <div className="heroBackdrop" />
           <div className="heroCopy">
             <img className="heroIcon" src="/app-icon.png" alt="LUT Designer app icon" />
             <p className="kicker">Video Looks & Filters</p>
             <h1>LUT Designer</h1>
             <p className="heroLead">
-              A fast color grading workspace for building looks, testing them on real media, and exporting .cube LUTs from iPhone.
+              Build cinematic looks on iPhone, test them on real media, and export the LUTs you need for the rest of your workflow.
             </p>
             <div className="heroActions">
               <a className="primaryAction" href={appStoreUrl}>
                 View on App Store
               </a>
               <a className="secondaryAction" href="#workflow">
-                See workflow
+                See the app
               </a>
             </div>
           </div>
-          <div className="heroVisual" aria-hidden="true">
-            <PhoneVisual />
-            <div className="floatingControl exposure">
-              <span>Exposure</span>
-              <b>+0.7</b>
-            </div>
-            <div className="floatingControl cube">
-              <span>Export</span>
-              <b>.cube</b>
-            </div>
+
+          <div className="heroScreens" aria-label="LUT Designer app screens">
+            {heroScreens.map((screen, index) => (
+              <Screenshot
+                key={screen.src}
+                src={screen.src}
+                alt={screen.alt}
+                className={`heroScreen heroScreen${index + 1}`}
+                loading="eager"
+              />
+            ))}
           </div>
         </section>
 
         <section className="workflowSection" id="workflow">
           <div className="sectionIntro">
-            <p className="kicker">Built for creators</p>
-            <h2>Grade photos and videos without sending your footage anywhere.</h2>
+            <p className="kicker">Grade on device</p>
+            <h2>Everything you need to make a look, from first import to final cube.</h2>
           </div>
-          <div className="workflowGrid">
-            <article>
-              <span>01</span>
-              <h3>Import media</h3>
-              <p>Start with photos or videos from your library and preview adjustments against real footage.</p>
-            </article>
-            <article>
-              <span>02</span>
-              <h3>Build the look</h3>
-              <p>Tune exposure, test stock transforms, compare looks, and keep projects local on device.</p>
-            </article>
-            <article>
-              <span>03</span>
-              <h3>Export everywhere</h3>
-              <p>Save graded images, videos, stills, CDL values, or .cube LUT files for another workflow.</p>
-            </article>
+
+          <div className="workflowStack">
+            {workflowSteps.map((step) => (
+              <article className="workflowStep" key={step.title}>
+                <div className="stepCopy">
+                  <p className="stepLabel">{step.label}</p>
+                  <h3>{step.title}</h3>
+                  <p>{step.body}</p>
+                </div>
+                <Screenshot src={step.image} alt={step.alt} />
+              </article>
+            ))}
           </div>
         </section>
 
-        <section className="detailSection">
-          <div className="detailVisual" aria-hidden="true">
-            <div className="filmRail">
-              {Array.from({ length: 7 }).map((_, index) => (
-                <span key={index} />
-              ))}
-            </div>
-            <div className="cubePanel">
-              <p>33 x 33 x 33</p>
-              <strong>LUT cube ready</strong>
-            </div>
-          </div>
-          <div className="detailCopy">
-            <p className="kicker">Private by design</p>
-            <h2>Your projects stay on your device.</h2>
+        <section className="librarySection" id="library">
+          <div className="libraryCopy">
+            <p className="kicker">LUT library</p>
+            <h2>Stock transforms, custom looks, and export details stay close at hand.</h2>
             <p>
-              LUT Designer is made for quick look development, not cloud processing. Media and edits remain under your control.
+              Browse camera transforms, inspect LUT metadata, adjust strength, and turn your edit into files ready for other apps.
             </p>
           </div>
+          <div className="screenRail" aria-label="More LUT Designer screens">
+            {featureScreens.map((screen) => (
+              <figure key={screen.src}>
+                <Screenshot src={screen.src} alt={`${screen.label} screen in LUT Designer`} />
+                <figcaption>{screen.label}</figcaption>
+              </figure>
+            ))}
+          </div>
+        </section>
+
+        <section className="privacyBand">
+          <div>
+            <p className="kicker">Private by design</p>
+            <h2>Your media stays on your device.</h2>
+          </div>
+          <p>
+            LUT Designer is built for local look development, not cloud processing. Imported footage, projects, and edits remain under your control.
+          </p>
         </section>
 
         <section className="finalCta">
-          <p className="kicker">Coming to the App Store</p>
+          <p className="kicker">LUT Designer</p>
           <h2>Make looks you can actually take with you.</h2>
           <a className="primaryAction" href={appStoreUrl}>
             View on App Store
