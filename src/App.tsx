@@ -64,15 +64,15 @@ function useRouteMeta(path: string) {
 
 const heroScreens = [
   {
-    src: '/screenshots/editor-color-wheels.png',
+    src: '/screenshots/editor-color-wheels.webp',
     alt: 'LUT Designer editor with color wheels and a cinematic video preview',
   },
   {
-    src: '/screenshots/lut-library.png',
+    src: '/screenshots/lut-library.webp',
     alt: 'LUT Designer library showing imported and stock LUTs',
   },
   {
-    src: '/screenshots/projects.png',
+    src: '/screenshots/projects.webp',
     alt: 'LUT Designer projects screen with recent media projects',
   },
 ]
@@ -82,31 +82,31 @@ const workflowSteps = [
     label: 'Import',
     title: 'Start from real footage.',
     body: 'Bring in photos or videos, keep projects local, and judge every adjustment against the media you actually shot.',
-    image: '/screenshots/projects.png',
+    image: '/screenshots/projects.webp',
     alt: 'Projects screen in LUT Designer',
   },
   {
     label: 'Design',
     title: 'Shape the look by hand.',
     body: 'Tune exposure, color wheels, grain, curves, and LUT strength in a focused editor made for quick iteration.',
-    image: '/screenshots/editor-basics.png',
+    image: '/screenshots/editor-basics.webp',
     alt: 'Basic adjustment controls in LUT Designer',
   },
   {
     label: 'Export',
     title: 'Take the grade anywhere.',
     body: 'Export graded media, CDL values, and .cube LUT files for the rest of your camera and post-production workflow.',
-    image: '/screenshots/cube-file.png',
+    image: '/screenshots/cube-file.webp',
     alt: 'Cube export screen in LUT Designer',
   },
 ]
 
 const featureScreens = [
-  { src: '/screenshots/editor-lut.png', label: 'LUT strength' },
-  { src: '/screenshots/edit-grain.png', label: 'Film grain' },
-  { src: '/screenshots/lut-card.png', label: 'LUT details' },
-  { src: '/screenshots/cube-details.png', label: 'Cube metadata' },
-  { src: '/screenshots/lut-library-2.png', label: 'Library view' },
+  { src: '/screenshots/editor-lut.webp', label: 'LUT strength' },
+  { src: '/screenshots/edit-grain.webp', label: 'Film grain' },
+  { src: '/screenshots/lut-card.webp', label: 'LUT details' },
+  { src: '/screenshots/cube-details.webp', label: 'Cube metadata' },
+  { src: '/screenshots/lut-library-2.webp', label: 'Library view' },
 ]
 
 const privacySections = [
@@ -141,13 +141,30 @@ function Screenshot({
   alt,
   className = '',
   loading = 'lazy',
+  fetchPriority,
+  width = 784,
+  height = 1600,
 }: {
   src: string
   alt: string
   className?: string
   loading?: 'eager' | 'lazy'
+  fetchPriority?: 'high' | 'low' | 'auto'
+  width?: number
+  height?: number
 }) {
-  return <img className={`screenImage ${className}`} src={src} alt={alt} loading={loading} />
+  return (
+    <img
+      className={`screenImage ${className}`}
+      src={src}
+      alt={alt}
+      width={width}
+      height={height}
+      loading={loading}
+      decoding="async"
+      fetchPriority={fetchPriority}
+    />
+  )
 }
 
 function HomePage() {
@@ -155,7 +172,7 @@ function HomePage() {
     <>
       <header className="siteNav">
         <a className="brandMark" href="/">
-          <img src="/app-icon.png" alt="LUT Designer" />
+          <img src="/app-icon.webp" alt="LUT Designer" width={34} height={34} />
           <span>LUT Designer</span>
         </a>
         <nav>
@@ -169,7 +186,15 @@ function HomePage() {
       <main>
         <section className="heroSection">
           <div className="heroCopy">
-            <img className="heroIcon" src="/app-icon.png" alt="LUT Designer app icon" />
+            <img
+              className="heroIcon"
+              src="/app-icon.webp"
+              alt="LUT Designer app icon"
+              width={72}
+              height={72}
+              decoding="async"
+              fetchPriority="high"
+            />
             <p className="kicker">Video Looks & Filters</p>
             <h1>LUT Designer</h1>
             <p className="heroLead">
@@ -192,7 +217,8 @@ function HomePage() {
                 src={screen.src}
                 alt={screen.alt}
                 className={`heroScreen heroScreen${index + 1}`}
-                loading="eager"
+                loading={index === 0 ? 'eager' : 'lazy'}
+                fetchPriority={index === 0 ? 'high' : 'low'}
               />
             ))}
           </div>
