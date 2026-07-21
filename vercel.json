@@ -1,7 +1,25 @@
 {
-  "rewrites": [
+  "redirects": [
     {
-      "source": "/(.*)",
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "www.lutdesigner.com" }],
+      "destination": "https://lutdesigner.com/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "lut-designer-website.vercel.app" }],
+      "destination": "https://lutdesigner.com/:path*",
+      "permanent": true
+    }
+  ],
+  "rewrites": [
+    { "source": "/support", "destination": "/support/index.html" },
+    { "source": "/support/", "destination": "/support/index.html" },
+    { "source": "/privacy", "destination": "/privacy/index.html" },
+    { "source": "/privacy/", "destination": "/privacy/index.html" },
+    {
+      "source": "/((?!robots\\.txt|sitemap\\.xml|.*\\..*).*)",
       "destination": "/index.html"
     }
   ]

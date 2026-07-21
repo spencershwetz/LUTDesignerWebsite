@@ -392,6 +392,30 @@
   margin-top: 30px;
 }
 
+.siteFooter {
+  align-items: center;
+  background: #060a0f;
+  color: #f8fbff;
+  display: flex;
+  gap: 28px;
+  justify-content: center;
+  padding: 28px 20px 40px;
+}
+
+.siteFooter a {
+  color: inherit;
+  font-size: 14px;
+  font-weight: 750;
+  opacity: 0.72;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: opacity 180ms ease;
+}
+
+.siteFooter a:hover {
+  opacity: 1;
+}
+
 .plainPage {
   background: #eef2f6;
   box-sizing: border-box;

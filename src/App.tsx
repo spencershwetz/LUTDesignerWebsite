@@ -1,8 +1,66 @@
+import { useEffect } from 'react'
 import './App.css'
 
-const appStoreUrl = 'https://apps.apple.com/app/id6769540217'
+const appStoreUrl =
+  'https://apps.apple.com/app/id6769540217?pt=587683&ct=lutdesigner_com&mt=8'
 const supportAddress = 'buffers-deposit-8v@icloud.com'
 const supportEmail = `mailto:${supportAddress}?subject=LUT%20Designer%20Support`
+const siteOrigin = 'https://lutdesigner.com'
+
+type PageMeta = {
+  title: string
+  description: string
+  path: string
+}
+
+const pageMeta: Record<string, PageMeta> = {
+  '/': {
+    title: 'LUT Designer | iPhone Color Grading & .cube LUT Export',
+    description:
+      'LUT Designer is an iPhone color grading app for building video looks, previewing grades on real footage, and exporting .cube LUT files.',
+    path: '/',
+  },
+  '/support': {
+    title: 'Support | LUT Designer',
+    description:
+      'Get help with LUT Designer. Contact support for questions about color grading, .cube LUT export, imports, and app issues on iPhone.',
+    path: '/support',
+  },
+  '/privacy': {
+    title: 'Privacy Policy | LUT Designer',
+    description:
+      'Privacy Policy for LUT Designer. Learn how the iPhone color grading app handles analytics, crash reporting, media, and local project data.',
+    path: '/privacy',
+  },
+}
+
+function setMetaTag(selector: string, attribute: string, value: string) {
+  const element = document.head.querySelector(selector)
+  if (element) {
+    element.setAttribute(attribute, value)
+  }
+}
+
+function applyPageMeta(meta: PageMeta) {
+  const url = `${siteOrigin}${meta.path === '/' ? '/' : meta.path}`
+
+  document.title = meta.title
+  setMetaTag('meta[name="description"]', 'content', meta.description)
+  setMetaTag('link[rel="canonical"]', 'href', url)
+  setMetaTag('meta[property="og:url"]', 'content', url)
+  setMetaTag('meta[property="og:title"]', 'content', meta.title)
+  setMetaTag('meta[property="og:description"]', 'content', meta.description)
+  setMetaTag('meta[property="og:image"]', 'content', `${siteOrigin}/og.png`)
+  setMetaTag('meta[name="twitter:title"]', 'content', meta.title)
+  setMetaTag('meta[name="twitter:description"]', 'content', meta.description)
+  setMetaTag('meta[name="twitter:image"]', 'content', `${siteOrigin}/og.png`)
+}
+
+function useRouteMeta(path: string) {
+  useEffect(() => {
+    applyPageMeta(pageMeta[path] ?? pageMeta['/'])
+  }, [path])
+}
 
 const heroScreens = [
   {
@@ -97,7 +155,7 @@ function HomePage() {
     <>
       <header className="siteNav">
         <a className="brandMark" href="/">
-          <img src="/app-icon.png" alt="" />
+          <img src="/app-icon.png" alt="LUT Designer" />
           <span>LUT Designer</span>
         </a>
         <nav>
@@ -196,6 +254,11 @@ function HomePage() {
           </a>
         </section>
       </main>
+
+      <footer className="siteFooter">
+        <a href="/support">Support</a>
+        <a href="/privacy">Privacy</a>
+      </footer>
     </>
   )
 }
@@ -240,7 +303,8 @@ function PrivacyPage() {
 }
 
 function App() {
-  const path = window.location.pathname
+  const path = window.location.pathname.replace(/\/$/, '') || '/'
+  useRouteMeta(path === '/support' || path === '/privacy' ? path : '/')
 
   if (path === '/support') {
     return <SupportPage />
