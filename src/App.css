@@ -220,8 +220,44 @@
 .workflowSection,
 .librarySection,
 .privacyBand,
+.faqSection,
 .finalCta {
   padding: clamp(74px, 10vw, 138px) clamp(22px, 6vw, 74px);
+}
+
+.faqSection {
+  background: #eef2f6;
+  color: #11161d;
+  display: grid;
+  gap: clamp(34px, 7vw, 90px);
+  grid-template-columns: minmax(0, 0.72fr) minmax(300px, 1fr);
+}
+
+.faqIntro h2 {
+  font-size: clamp(34px, 5vw, 68px);
+  letter-spacing: 0;
+  line-height: 0.98;
+  margin: 0;
+}
+
+.faqList details {
+  border-top: 1px solid rgba(17, 22, 29, 0.18);
+  padding: 24px 0;
+}
+
+.faqList summary {
+  cursor: pointer;
+  font-size: clamp(20px, 2.2vw, 28px);
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.faqList p {
+  color: #4a5360;
+  font-size: 17px;
+  line-height: 1.62;
+  margin: 14px 0 0;
+  max-width: 720px;
 }
 
 .workflowSection {
@@ -552,7 +588,8 @@
   .sectionIntro,
   .workflowStep,
   .workflowStep:nth-child(even),
-  .privacyBand {
+  .privacyBand,
+  .faqSection {
     grid-template-columns: 1fr;
   }
 

@@ -65,9 +65,54 @@
         "identifier": "6769540217"
       }
     </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is a .cube LUT file?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A .cube file stores a color transform that compatible cameras, monitors, and editing apps can apply to an image. LUT Designer exports portable .cube LUTs for use beyond the iPhone."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I preview a LUT on my own footage?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Import a photo or video, adjust the grade against your real media, and preview LUT strength before exporting the finished look."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Where are projects and media stored?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Imported media, LUTs, projects, and edits stay locally on your device. LUT Designer does not upload project contents for cloud processing."
+            }
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <main>
+        <h1>LUT Designer</h1>
+        <p>Design cinematic video looks on iPhone, preview color grades on your own photos and footage, and export portable .cube LUT files.</p>
+        <section>
+          <h2>iPhone color grading from import to export</h2>
+          <p>Adjust exposure, color wheels, curves, grain, and LUT strength while judging the result against real media. Organize stock, imported, and custom LUTs in one local library.</p>
+        </section>
+        <section>
+          <h2>Portable LUTs for a wider workflow</h2>
+          <p>Export .cube LUT files, graded media, and CDL values for compatible cameras, monitors, and post-production tools. Projects and imported media remain on your device.</p>
+        </section>
+      </main>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

@@ -109,6 +109,29 @@ const featureScreens = [
   { src: '/screenshots/lut-library-2.webp', label: 'Library view' },
 ]
 
+const faqItems = [
+  {
+    question: 'What is a .cube LUT file?',
+    answer:
+      'A .cube file stores a color transform that compatible cameras, monitors, and editing apps can apply to an image. LUT Designer exports portable .cube LUTs for use beyond the iPhone.',
+  },
+  {
+    question: 'Can I preview a LUT on my own footage?',
+    answer:
+      'Yes. Import a photo or video, adjust the grade against your real media, and preview LUT strength before exporting the finished look.',
+  },
+  {
+    question: 'Which grading controls are included?',
+    answer:
+      'LUT Designer includes exposure and color controls, color wheels, curves, film grain, LUT strength, and tools for organizing imported and custom looks.',
+  },
+  {
+    question: 'Where are projects and media stored?',
+    answer:
+      'Imported media, LUTs, projects, and edits stay locally on your device. LUT Designer does not upload project contents for cloud processing.',
+  },
+]
+
 const privacySections = [
   {
     title: 'App Analytics',
@@ -272,6 +295,21 @@ function HomePage() {
           </p>
         </section>
 
+        <section className="faqSection" id="faq" aria-labelledby="faq-title">
+          <div className="faqIntro">
+            <p className="kicker">LUT workflow basics</p>
+            <h2 id="faq-title">Questions about designing and exporting LUTs.</h2>
+          </div>
+          <div className="faqList">
+            {faqItems.map((item) => (
+              <details key={item.question}>
+                <summary>{item.question}</summary>
+                <p>{item.answer}</p>
+              </details>
+            ))}
+          </div>
+        </section>
+
         <section className="finalCta">
           <p className="kicker">LUT Designer</p>
           <h2>Make looks you can actually take with you.</h2>
@@ -282,6 +320,8 @@ function HomePage() {
       </main>
 
       <footer className="siteFooter">
+        <a href="#workflow">Workflow</a>
+        <a href="#faq">LUT FAQ</a>
         <a href="/support">Support</a>
         <a href="/privacy">Privacy</a>
       </footer>
