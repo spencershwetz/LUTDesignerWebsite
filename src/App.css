@@ -105,6 +105,11 @@
   text-transform: uppercase;
 }
 
+.workflowSection .kicker,
+.workflowSection .stepLabel {
+  color: #8a5a12;
+}
+
 .heroCopy h1,
 .plainPage h1 {
   color: inherit;
