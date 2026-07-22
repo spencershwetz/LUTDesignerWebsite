@@ -340,6 +340,10 @@ function SupportPage() {
       <a className="primaryAction" href={supportEmail}>
         Email support
       </a>
+      <nav className="plainPageNav" aria-label="LUT Designer pages">
+        <a href="/">Product overview</a>
+        <a href="/privacy">Privacy policy</a>
+      </nav>
     </main>
   )
 }
@@ -364,6 +368,10 @@ function PrivacyPage() {
       <p>
         Contact: <a href={supportEmail}>{supportAddress}</a>
       </p>
+      <nav className="plainPageNav" aria-label="LUT Designer pages">
+        <a href="/">Product overview</a>
+        <a href="/support">Support</a>
+      </nav>
     </main>
   )
 }

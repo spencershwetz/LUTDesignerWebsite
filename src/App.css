@@ -53,6 +53,21 @@
   transform: translateY(-1px);
 }
 
+.plainPageNav {
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-top: 48px;
+  padding-top: 24px;
+}
+
+.plainPageNav a {
+  color: inherit;
+  font-size: 14px;
+  font-weight: 750;
+}
+
 .heroSection {
   background:
     linear-gradient(90deg, rgba(6, 10, 15, 0.98) 0 38%, rgba(6, 10, 15, 0.76) 58%, rgba(6, 10, 15, 0.96)),
