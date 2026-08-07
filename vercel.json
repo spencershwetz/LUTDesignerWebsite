@@ -1,6 +1,12 @@
 {
   "headers": [
     {
+      "source": "/.well-known/apple-app-site-association",
+      "headers": [
+        { "key": "Content-Type", "value": "application/json" }
+      ]
+    },
+    {
       "source": "/(.*)",
       "headers": [
         { "key": "Strict-Transport-Security", "value": "max-age=63072000; includeSubDomains; preload" },
@@ -26,6 +32,8 @@
     }
   ],
   "rewrites": [
+    { "source": "/reclist/profile/:username", "destination": "/reclist/profile/index.html" },
+    { "source": "/reclist/guide/:recordName", "destination": "/reclist/guide/index.html" },
     { "source": "/support", "destination": "/support/index.html" },
     { "source": "/support/", "destination": "/support/index.html" },
     { "source": "/privacy", "destination": "/privacy/index.html" },

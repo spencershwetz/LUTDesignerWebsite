@@ -1,0 +1,19 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["3B883XKLK8.com.bagginggroceries.travelapp"],
+        "components": [
+          {
+            "/": "/reclist/profile/*",
+            "comment": "Open shared RecList profiles in the app."
+          },
+          {
+            "/": "/reclist/guide/*",
+            "comment": "Open shared RecList guides in the app."
+          }
+        ]
+      }
+    ]
+  }
+}
