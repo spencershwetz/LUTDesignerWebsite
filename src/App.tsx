@@ -1,4 +1,5 @@
 import { useEffect } from 'react'
+import { initGoogleAnalytics, trackAppStoreClick } from './analytics'
 import './App.css'
 
 const appStoreUrl =
@@ -224,7 +225,11 @@ function HomePage() {
               Build cinematic looks on iPhone, test them on real media, and export the LUTs you need for the rest of your workflow.
             </p>
             <div className="heroActions">
-              <a className="primaryAction" href={appStoreUrl}>
+              <a
+                className="primaryAction"
+                href={appStoreUrl}
+                onClick={() => trackAppStoreClick('hero')}
+              >
                 View on App Store
               </a>
               <a className="secondaryAction" href="#workflow">
@@ -313,7 +318,11 @@ function HomePage() {
         <section className="finalCta">
           <p className="kicker">LUT Designer</p>
           <h2>Make looks you can actually take with you.</h2>
-          <a className="primaryAction" href={appStoreUrl}>
+          <a
+            className="primaryAction"
+            href={appStoreUrl}
+            onClick={() => trackAppStoreClick('final_cta')}
+          >
             View on App Store
           </a>
         </section>
@@ -379,6 +388,10 @@ function PrivacyPage() {
 function App() {
   const path = window.location.pathname.replace(/\/$/, '') || '/'
   useRouteMeta(path === '/support' || path === '/privacy' ? path : '/')
+
+  useEffect(() => {
+    initGoogleAnalytics()
+  }, [])
 
   if (path === '/support') {
     return <SupportPage />
