@@ -1,0 +1,2 @@
+/reclist/profile/:username /reclist/profile/ 200
+/reclist/guide/:recordName /reclist/guide/ 200
