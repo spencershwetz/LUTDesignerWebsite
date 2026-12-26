@@ -5,7 +5,7 @@ import { resolve } from 'node:path'
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react()],
-  // Allow the same Vercel env used by Next.js marketing sites.
+  // Keep the public analytics variable shared with the Next.js marketing sites.
   envPrefix: ['VITE_', 'NEXT_PUBLIC_'],
   build: {
     rollupOptions: {

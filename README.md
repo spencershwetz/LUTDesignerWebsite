@@ -1,11 +1,11 @@
 # LUT Designer Website
 
-Marketing website for LUT Designer, built with Vite, React, and TypeScript for deployment on Vercel.
+Marketing website for LUT Designer, built with Vite, React, and TypeScript for Cloudflare Pages.
 
 ## Development
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
@@ -15,4 +15,10 @@ npm run dev
 npm run build
 ```
 
-The site includes `/`, `/support`, and `/privacy`. `vercel.json` rewrites paths to the SPA entry so direct route visits work on Vercel.
+Vite writes separate entries for `/`, `/support/` and `/privacy/` to `dist/`.
+Cloudflare Pages uses the headers and RecList rewrites in `public/_headers` and
+`public/_redirects`. The deploy script in `package.json` targets Pages. The older
+`vercel.json` does not control that deployment.
+
+Google Analytics is optional. The existing client in `src/analytics.ts` loads GA4
+only when `NEXT_PUBLIC_GA_MEASUREMENT_ID` is supplied at build time.
