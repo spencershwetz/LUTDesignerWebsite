@@ -8,61 +8,6 @@ const supportAddress = 'buffers-deposit-8v@icloud.com'
 const supportEmail = `mailto:${supportAddress}?subject=LUT%20Designer%20Support`
 const siteOrigin = 'https://lutdesigner.com'
 
-type PageMeta = {
-  title: string
-  description: string
-  path: string
-}
-
-const pageMeta: Record<string, PageMeta> = {
-  '/': {
-    title: 'LUT Designer | iPhone Color Grading & .cube LUT Export',
-    description:
-      'LUT Designer is an iPhone color grading app for building video looks, previewing grades on real footage, and exporting .cube LUT files.',
-    path: '/',
-  },
-  '/support': {
-    title: 'Support | LUT Designer',
-    description:
-      'Get help with LUT Designer. Contact support for questions about color grading, .cube LUT export, imports, and app issues on iPhone.',
-    path: '/support',
-  },
-  '/privacy': {
-    title: 'Privacy Policy | LUT Designer',
-    description:
-      'Privacy Policy for LUT Designer. Learn how the iPhone color grading app handles analytics, crash reporting, media, and local project data.',
-    path: '/privacy',
-  },
-}
-
-function setMetaTag(selector: string, attribute: string, value: string) {
-  const element = document.head.querySelector(selector)
-  if (element) {
-    element.setAttribute(attribute, value)
-  }
-}
-
-function applyPageMeta(meta: PageMeta) {
-  const url = `${siteOrigin}${meta.path === '/' ? '/' : meta.path}`
-
-  document.title = meta.title
-  setMetaTag('meta[name="description"]', 'content', meta.description)
-  setMetaTag('link[rel="canonical"]', 'href', url)
-  setMetaTag('meta[property="og:url"]', 'content', url)
-  setMetaTag('meta[property="og:title"]', 'content', meta.title)
-  setMetaTag('meta[property="og:description"]', 'content', meta.description)
-  setMetaTag('meta[property="og:image"]', 'content', `${siteOrigin}/og.png`)
-  setMetaTag('meta[name="twitter:title"]', 'content', meta.title)
-  setMetaTag('meta[name="twitter:description"]', 'content', meta.description)
-  setMetaTag('meta[name="twitter:image"]', 'content', `${siteOrigin}/og.png`)
-}
-
-function useRouteMeta(path: string) {
-  useEffect(() => {
-    applyPageMeta(pageMeta[path] ?? pageMeta['/'])
-  }, [path])
-}
-
 const heroScreens = [
   {
     src: '/screenshots/editor-color-wheels.webp',
@@ -81,22 +26,22 @@ const heroScreens = [
 const workflowSteps = [
   {
     label: 'Import',
-    title: 'Start from real footage.',
-    body: 'Bring in photos or videos, keep projects local, and judge every adjustment against the media you actually shot.',
+    title: 'Pick a reference shot.',
+    body: 'Import a photo or video from your library. Choose a frame with the lighting and colors you want to work with.',
     image: '/screenshots/projects.webp',
     alt: 'Projects screen in LUT Designer',
   },
   {
     label: 'Design',
     title: 'Shape the look by hand.',
-    body: 'Tune exposure, color wheels, grain, curves, and LUT strength in a focused editor made for quick iteration.',
+    body: 'Set exposure, then use the color wheels and curves to adjust shadows, midtones and highlights. Preview the grade on your shot.',
     image: '/screenshots/editor-basics.webp',
     alt: 'Basic adjustment controls in LUT Designer',
   },
   {
     label: 'Export',
-    title: 'Take the grade anywhere.',
-    body: 'Export graded media, CDL values, and .cube LUT files for the rest of your camera and post-production workflow.',
+    title: 'Export a .cube file.',
+    body: 'Save the color adjustments as a 3D LUT for a compatible camera, monitor or editor. To keep effects like film grain, export the graded photo or video.',
     image: '/screenshots/cube-file.webp',
     alt: 'Cube export screen in LUT Designer',
   },
@@ -114,12 +59,17 @@ const faqItems = [
   {
     question: 'What is a .cube LUT file?',
     answer:
-      'A .cube file stores a color transform that compatible cameras, monitors, and editing apps can apply to an image. LUT Designer exports portable .cube LUTs for use beyond the iPhone.',
+      'A .cube file is a lookup table (LUT) that maps input colors to output colors. Load it in a compatible camera, monitor or editing app to reuse a color grade on another shot.',
   },
   {
     question: 'Can I preview a LUT on my own footage?',
     answer:
       'Yes. Import a photo or video, adjust the grade against your real media, and preview LUT strength before exporting the finished look.',
+  },
+  {
+    question: 'Can a .cube file include film grain?',
+    answer:
+      'A LUT maps individual colors. Film grain varies from pixel to pixel, so export the graded photo or video if you want to keep the texture.',
   },
   {
     question: 'Which grading controls are included?',
@@ -132,6 +82,35 @@ const faqItems = [
       'Imported media, LUTs, projects, and edits stay locally on your device. LUT Designer does not upload project contents for cloud processing.',
   },
 ]
+
+const homeSchema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'SoftwareApplication',
+      name: 'LUT Designer',
+      alternateName: 'LUT Designer: Color Grading',
+      identifier: '6769540217',
+      operatingSystem: ['iOS', 'iPadOS'],
+      applicationCategory: 'MultimediaApplication',
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+      installUrl: appStoreUrl,
+      downloadUrl: appStoreUrl,
+      url: `${siteOrigin}/`,
+      image: `${siteOrigin}/app-icon.png`,
+      screenshot: heroScreens.map(({ src }) => siteOrigin + src),
+      description: 'Create and preview color grades on iPhone and iPad, then export 3D LUTs as .cube files.',
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: faqItems.map(({ question, answer }) => ({
+        '@type': 'Question',
+        name: question,
+        acceptedAnswer: { '@type': 'Answer', text: answer },
+      })),
+    },
+  ],
+}
 
 const privacySections = [
   {
@@ -194,35 +173,30 @@ function Screenshot({
 function HomePage() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(homeSchema).replace(/</g, '\\u003c') }}
+      />
       <header className="siteNav">
-        <a className="brandMark" href="/">
-          <img src="/app-icon.webp" alt="LUT Designer" width={34} height={34} />
+        <a className="brandMark" href="/" aria-label="LUT Designer home">
+          <img src="/app-icon.webp" alt="" width={34} height={34} />
           <span>LUT Designer</span>
         </a>
         <nav>
           <a href="#workflow">Workflow</a>
           <a href="#library">Library</a>
-          <a href="/support">Support</a>
-          <a href="/privacy">Privacy</a>
+          <a href="/support/">Support</a>
+          <a href="/privacy/">Privacy</a>
         </nav>
       </header>
 
       <main>
         <section className="heroSection">
           <div className="heroCopy">
-            <img
-              className="heroIcon"
-              src="/app-icon.webp"
-              alt="LUT Designer app icon"
-              width={72}
-              height={72}
-              decoding="async"
-              fetchPriority="high"
-            />
-            <p className="kicker">Video Looks & Filters</p>
+            <p className="kicker">LUT maker for iPhone & iPad</p>
             <h1>LUT Designer</h1>
             <p className="heroLead">
-              Build cinematic looks on iPhone, test them on real media, and export the LUTs you need for the rest of your workflow.
+              Grade a photo or video, preview the colors on your footage, then export a .cube LUT to use in your camera or editor.
             </p>
             <div className="heroActions">
               <a
@@ -233,7 +207,7 @@ function HomePage() {
                 View on App Store
               </a>
               <a className="secondaryAction" href="#workflow">
-                See the app
+                How it works
               </a>
             </div>
           </div>
@@ -255,7 +229,7 @@ function HomePage() {
         <section className="workflowSection" id="workflow">
           <div className="sectionIntro">
             <p className="kicker">Grade on device</p>
-            <h2>Everything you need to make a look, from first import to final cube.</h2>
+            <h2>How to create a LUT from a photo or video.</h2>
           </div>
 
           <div className="workflowStack">
@@ -275,9 +249,9 @@ function HomePage() {
         <section className="librarySection" id="library">
           <div className="libraryCopy">
             <p className="kicker">LUT library</p>
-            <h2>Stock transforms, custom looks, and export details stay close at hand.</h2>
+            <h2>Preview LUTs on your own footage.</h2>
             <p>
-              Browse camera transforms, inspect LUT metadata, adjust strength, and turn your edit into files ready for other apps.
+              Compare imported LUTs with built-in camera transforms. Adjust the strength of a look or inspect its color mapping in the 3D cube viewer.
             </p>
           </div>
           <div className="screenRail" aria-label="More LUT Designer screens">
@@ -296,7 +270,7 @@ function HomePage() {
             <h2>Your media stays on your device.</h2>
           </div>
           <p>
-            LUT Designer is built for local look development, not cloud processing. Imported footage, projects, and edits remain under your control.
+            LUT Designer keeps your projects and edits on your iPhone or iPad. You can grade a clip without uploading it for processing.
           </p>
         </section>
 
@@ -317,7 +291,7 @@ function HomePage() {
 
         <section className="finalCta">
           <p className="kicker">LUT Designer</p>
-          <h2>Make looks you can actually take with you.</h2>
+          <h2>Create your first LUT.</h2>
           <a
             className="primaryAction"
             href={appStoreUrl}
@@ -331,8 +305,8 @@ function HomePage() {
       <footer className="siteFooter">
         <a href="#workflow">Workflow</a>
         <a href="#faq">LUT FAQ</a>
-        <a href="/support">Support</a>
-        <a href="/privacy">Privacy</a>
+        <a href="/support/">Support</a>
+        <a href="/privacy/">Privacy</a>
       </footer>
     </>
   )
@@ -342,16 +316,16 @@ function SupportPage() {
   return (
     <main className="plainPage">
       <a className="backLink" href="/">LUT Designer</a>
-      <h1>Support</h1>
+      <h1>LUT Designer support</h1>
       <p>
-        For help with LUT Designer, email Spencer with the device model, iOS version, and a short description of what happened.
+        For help with LUT Designer, email Spencer with your device model, system version, LUT Designer version, and a short description of what happened.
       </p>
       <a className="primaryAction" href={supportEmail}>
         Email support
       </a>
       <nav className="plainPageNav" aria-label="LUT Designer pages">
         <a href="/">Product overview</a>
-        <a href="/privacy">Privacy policy</a>
+        <a href="/privacy/">Privacy policy</a>
       </nav>
     </main>
   )
@@ -379,16 +353,13 @@ function PrivacyPage() {
       </p>
       <nav className="plainPageNav" aria-label="LUT Designer pages">
         <a href="/">Product overview</a>
-        <a href="/support">Support</a>
+        <a href="/support/">Support</a>
       </nav>
     </main>
   )
 }
 
-function App() {
-  const path = window.location.pathname.replace(/\/$/, '') || '/'
-  useRouteMeta(path === '/support' || path === '/privacy' ? path : '/')
-
+function App({ path }: { path: string }) {
   useEffect(() => {
     initGoogleAnalytics()
   }, [])
