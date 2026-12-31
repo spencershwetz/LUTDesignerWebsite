@@ -1,5 +1,9 @@
+import { StoreBadge } from './StoreBadge'
+import { GradeComparison } from './GradeComparison'
+import { Guide } from './Guides'
+import { guides } from './guideContent'
 import { useEffect } from 'react'
-import { initGoogleAnalytics, trackAppStoreClick } from './analytics'
+import { initGoogleAnalytics } from './analytics'
 import './App.css'
 
 const appStoreUrl =
@@ -10,8 +14,8 @@ const siteOrigin = 'https://lutdesigner.com'
 
 const heroScreens = [
   {
-    src: '/screenshots/editor-color-wheels.webp',
-    alt: 'LUT Designer editor with color wheels and a cinematic video preview',
+    src: '/screenshots/paris-wheels.webp',
+    alt: 'LUT Designer editor with color wheels and a photo of Paris at dusk',
   },
   {
     src: '/screenshots/lut-library.webp',
@@ -199,13 +203,7 @@ function HomePage() {
               Grade a photo or video, preview the colors on your footage, then export a .cube LUT to use in your camera or editor.
             </p>
             <div className="heroActions">
-              <a
-                className="primaryAction"
-                href={appStoreUrl}
-                onClick={() => trackAppStoreClick('hero')}
-              >
-                View on App Store
-              </a>
+              <StoreBadge href={appStoreUrl} location="hero" />
               <a className="secondaryAction" href="#workflow">
                 How it works
               </a>
@@ -226,6 +224,7 @@ function HomePage() {
           </div>
         </section>
 
+        <GradeComparison />
         <section className="workflowSection" id="workflow">
           <div className="sectionIntro">
             <p className="kicker">Grade on device</p>
@@ -292,17 +291,12 @@ function HomePage() {
         <section className="finalCta">
           <p className="kicker">LUT Designer</p>
           <h2>Create your first LUT.</h2>
-          <a
-            className="primaryAction"
-            href={appStoreUrl}
-            onClick={() => trackAppStoreClick('final_cta')}
-          >
-            View on App Store
-          </a>
+          <StoreBadge href={appStoreUrl} location="final_cta" />
         </section>
       </main>
 
       <footer className="siteFooter">
+        {guides.map(g => <a key={g.slug} href={'/' + g.slug + '/'}>{g.title}</a>)}
         <a href="#workflow">Workflow</a>
         <a href="#faq">LUT FAQ</a>
         <a href="/support/">Support</a>
@@ -372,6 +366,8 @@ function App({ path }: { path: string }) {
     return <PrivacyPage />
   }
 
+  const guide = guides.find(g => path === '/' + g.slug)
+  if (guide) return <Guide guide={guide} store={appStoreUrl} />
   return <HomePage />
 }
 

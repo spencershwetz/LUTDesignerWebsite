@@ -10,7 +10,7 @@ const server = await createServer({
 })
 try {
   const { default: App } = await server.ssrLoadModule('/src/App.tsx')
-  for (const path of ['/', '/support', '/privacy']) {
+  for (const path of ['/', '/support', '/apple-log-to-rec709', '/make-a-cube-lut', '/privacy']) {
     const file = path === '/' ? 'dist/index.html' : `dist${path}/index.html`
     const html = await readFile(file, 'utf8')
     const root = '<div id="root"></div>'

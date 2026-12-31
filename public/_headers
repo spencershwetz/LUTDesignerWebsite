@@ -7,3 +7,7 @@
 
 /.well-known/apple-app-site-association
   Content-Type: application/json
+
+/guide/paris-at-dusk.cube
+  Content-Type: application/octet-stream
+  Content-Disposition: attachment; filename="Paris-at-Dusk.cube"

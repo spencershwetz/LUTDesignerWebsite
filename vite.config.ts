@@ -10,6 +10,8 @@ export default defineConfig({
   build: {
     rollupOptions: {
       input: {
+        'apple-log-to-rec709': resolve(__dirname, 'apple-log-to-rec709/index.html'),
+        'make-a-cube-lut': resolve(__dirname, 'make-a-cube-lut/index.html'),
         main: resolve(__dirname, 'index.html'),
         support: resolve(__dirname, 'support/index.html'),
         privacy: resolve(__dirname, 'privacy/index.html'),

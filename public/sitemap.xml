@@ -15,4 +15,6 @@
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
+  <url><loc>https://lutdesigner.com/apple-log-to-rec709/</loc></url>
+  <url><loc>https://lutdesigner.com/make-a-cube-lut/</loc></url>
 </urlset>

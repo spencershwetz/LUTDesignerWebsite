@@ -1,0 +1,7 @@
+:root { color-scheme: light dark; font: 17px/1.55 system-ui, sans-serif; }
+body { min-height: 100svh; margin: 0; display: grid; place-content: center; }
+main { max-width: 28rem; padding: 8vw; }
+h1 { font-size: clamp(2.5rem, 8vw, 4rem); letter-spacing: -.055em; line-height: 1.04; text-wrap: balance; margin: 0; }
+p { margin: 1.2rem 0 0; }
+a { display: inline-block; margin-top: .6rem; }
+img { display: block; }
