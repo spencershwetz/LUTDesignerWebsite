@@ -1,3 +1,4 @@
+import { useTutorial } from './useTutorial'
 import { StoreBadge } from './StoreBadge'
 import { useEffect, useRef, useState } from 'react'
 import { guides, type Step } from './guideContent'
@@ -32,7 +33,7 @@ export function Guide({ guide, store }: { guide: typeof guides[number], store: s
   const [size, setSize] = useState(1)
   const [detail, setDetail] = useState<Step>()
   const dialog = useRef<HTMLDialogElement>(null)
-  const story = useRef<HTMLDivElement>(null)
+  const story = useTutorial(cube ? 'cube' : 'apple_log')
   const profiles = ['Apple Log', 'Apple Log 2']
   const steps = guide.steps.map((s): Step => {
     if (s.tool === 'profile') return { ...s, image: '/guide/filter' + (profile + 1) + '.webp',
@@ -53,7 +54,7 @@ export function Guide({ guide, store }: { guide: typeof guides[number], store: s
       window.removeEventListener('scroll', measure)
       window.removeEventListener('resize', measure)
     }
-  }, [])
+  }, [story])
   function zoom(step: Step) {
     setDetail(step)
     dialog.current?.showModal()

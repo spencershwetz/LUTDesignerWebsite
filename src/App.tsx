@@ -1,3 +1,4 @@
+import { useTutorial } from './useTutorial'
 import { StoreBadge } from './StoreBadge'
 import { GradeComparison } from './GradeComparison'
 import { Guide } from './Guides'
@@ -175,6 +176,7 @@ function Screenshot({
 }
 
 function HomePage() {
+  const workflow = useTutorial('workflow')
   return (
     <>
       <script
@@ -231,7 +233,7 @@ function HomePage() {
             <h2>How to create a LUT from a photo or video.</h2>
           </div>
 
-          <div className="workflowStack">
+          <div ref={workflow} className="workflowStack">
             {workflowSteps.map((step) => (
               <article className="workflowStep" key={step.title}>
                 <div className="stepCopy">
