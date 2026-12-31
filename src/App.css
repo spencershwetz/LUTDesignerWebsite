@@ -184,7 +184,6 @@
 
 .screenImage {
   aspect-ratio: 784 / 1600;
-  background: #08101a;
   display: block;
   height: auto;
   max-width: 100%;
@@ -193,8 +192,7 @@
 }
 
 .heroScreen {
-  border-radius: 36px;
-  box-shadow: 0 34px 120px rgba(0, 0, 0, 0.58);
+  filter: drop-shadow(0 17px 60px rgba(0, 0, 0, 0.58));
   position: absolute;
   width: clamp(240px, 23vw, 374px);
   will-change: transform;
@@ -319,7 +317,6 @@
 }
 
 .workflowStep .screenImage {
-  background: transparent;
   filter: drop-shadow(0 14px 18px rgba(15, 28, 42, 0.14));
   justify-self: center;
   object-fit: contain;
@@ -388,8 +385,7 @@
 }
 
 .screenRail .screenImage {
-  border-radius: 32px;
-  box-shadow: 0 26px 90px rgba(0, 0, 0, 0.46);
+  filter: drop-shadow(0 13px 45px rgba(0, 0, 0, 0.46));
   transition: transform 220ms ease;
 }
 
@@ -639,7 +635,6 @@
   }
 
   .heroScreen {
-    border-radius: 28px;
     width: min(56vw, 250px);
   }
 
